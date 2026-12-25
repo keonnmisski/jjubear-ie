@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulsera de Navidad ♡</title>
+  <style>
+    :root {
+      --bg: #fdf6f2;
+      --card: #fffaf7;
+      --ink: #4a3531;
+      --rose-light: #f6d8ce;
+      --rose-gold-1: #f5d0c5;
+      --rose-gold-2: #d89b88;
+      --rose-gold-3: #b77463;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .box-cover {
+      background: linear-gradient(145deg, #f8ded6, #ebd0c7);
+      border: 2px solid var(--rose-gold-2);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(183, 116, 99, 0.18);
+    }
+
+    .box-cover button {
+      margin-top: 14px;
+      background: var(--rose-gold-3);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .gift-stage {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .gift-stage.open { display: flex; }
+
+    .letter {
+      background: var(--card);
+      border: 1px solid var(--rose-light);
+      border-radius: 20px;
+      padding: 20px 22px;
+      line-height: 1.55;
+      box-shadow: 0 6px 18px rgba(74, 53, 49, 0.06);
+    }
+
+    .section-title {
+      font-size: 14px;
+      text-transform: lowercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+      color: var(--rose-gold-3);
+      text-align: center;
+    }
+
+    /* 10 dijes redondos oro rosa */
+    .charms-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      justify-items: center;
+    }
+
+    @media (max-width: 520px) {
+      .charms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .charm {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--rose-gold-1), var(--rose-gold-2) 50%, var(--rose-gold-3));
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.7), 0 6px 14px rgba(183, 116, 99, 0.25);
+      cursor: grab;
+      position: relative;
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+
+    .charm:active { transform: scale(0.95); }
+    .charm.on-bracelet { opacity: 0.45; }
+
+    .charm img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+      pointer-events: none;
+    }
+
+    /* Pulsera receptora */
+    .bracelet-area {
+      background: var(--card);
+      border: 1.5px dashed var(--rose-gold-2);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .bracelet-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      min-height: 84px;
+      align-items: center;
+    }
+
+    .slot {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--rose-gold-2);
+      background: radial-gradient(circle at 30% 30%, #fff, var(--rose-light));
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--rose-gold-3);
+      overflow: hidden;
+    }
+
+    .slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* Modal de mensaje */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 28, 25, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 2px solid var(--rose-gold-2);
+      border-radius: 24px;
+      max-width: 380px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .modal img {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--rose-gold-2);
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .modal button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-primary { background: var(--rose-gold-3); color: #fff; }
+    .btn-secondary { background: var(--rose-light); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="box-cover" id="boxCover">
+      <div style="font-size: 36px;">🎀</div>
+      <h1 style="margin: 8px 0 4px; font-size: 22px;">Feliz Navidad ♡</h1>
+      <p style="margin: 0; opacity: 0.85;">Te llegó un regalo. ¿Quieres abrirlo?</p>
+      <button type="button" id="openBtn">Abrir caja</button>
+    </section>
+
+    <section class="gift-stage" id="giftStage">
+      <article class="letter">
+        <strong>Para ti,</strong>
+        <p style="margin: 8px 0 0;">
+          Toca cualquiera de los 10 dijes para leer su mensaje y súmalos a tu pulsera.
+        </p>
+      </article>
+
+      <div>
+        <p class="section-title">10 dijes oro rosa</p>
+        <div class="charms-grid" id="charmsGrid"></div>
+      </div>
+
+      <div class="bracelet-area">
+        <p class="section-title">tu pulsera ♡ (toca un dije para ver su mensaje)</p>
+        <div class="bracelet-slots" id="braceletSlots"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <img id="modalImg" src="" alt="" />
+      <h2 id="modalTitle" style="margin: 0 0 8px; font-size: 18px;"></h2>
+      <p id="modalMsg" style="margin: 0; line-height: 1.5;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="toggleBraceletBtn">Añadir a pulsera</button>
+        <button type="button" class="btn-secondary" id="closeModalBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Personaliza aquí tus 10 dijes, imágenes y mensajes:
+    const CHARMS = [
+      { id: 1, title: "Dije 1", img: "images/charm-01.jpg", msg: "Tu mensaje navideño 1 aquí." },
+      { id: 2, title: "Dije 2", img: "images/charm-02.jpg", msg: "Tu mensaje navideño 2 aquí." },
+      { id: 3, title: "Dije 3", img: "images/charm-03.jpg", msg: "Tu mensaje navideño 3 aquí." },
+      { id: 4, title: "Dije 4", img: "images/charm-04.jpg", msg: "Tu mensaje navideño 4 aquí." },
+      { id: 5, title: "Dije 5", img: "images/charm-05.jpg", msg: "Tu mensaje navideño 5 aquí." },
+      { id: 6, title: "Dije 6", img: "images/charm-06.jpg", msg: "Tu mensaje navideño 6 aquí." },
+      { id: 7, title: "Dije 7", img: "images/charm-07.jpg", msg: "Tu mensaje navideño 7 aquí." },
+      { id: 8, title: "Dije 8", img: "images/charm-08.jpg", msg: "Tu mensaje navideño 8 aquí." },
+      { id: 9, title: "Dije 9", img: "images/charm-09.jpg", msg: "Tu mensaje navideño 9 aquí." },
+      { id: 10, title: "Dije 10", img: "images/charm-10.jpg", msg: "Tu mensaje navideño 10 aquí." }
+    ];
+
+    const braceletIds = new Set();
+    let activeCharm = null;
+
+    const charmsGrid = document.getElementById("charmsGrid");
+    const braceletSlots = document.getElementById("braceletSlots");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMsg = document.getElementById("modalMsg");
+    const toggleBraceletBtn = document.getElementById("toggleBraceletBtn");
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      document.getElementById("boxCover").style.display = "none";
+      document.getElementById("giftStage").classList.add("open");
+    });
+
+    function render() {
+      charmsGrid.innerHTML = "";
+      CHARMS.forEach((charm) => {
+        const el = document.createElement("div");
+        el.className = "charm" + (braceletIds.has(charm.id) ? " on-bracelet" : "");
+        el.draggable = true;
+        el.innerHTML = `<img src="${charm.img}" alt="${charm.title}" />`;
+        el.addEventListener("click", () => openModal(charm));
+        el.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(charm.id)));
+        charmsGrid.appendChild(el);
+      });
+
+      braceletSlots.innerHTML = "";
+      CHARMS.forEach((charm, idx) => {
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        if (braceletIds.has(charm.id)) {
+          slot.innerHTML = `<img src="${charm.img}" alt="${charm.title}" />`;
+          slot.style.cursor = "pointer";
+          slot.addEventListener("click", () => openModal(charm));
+        } else {
+          slot.textContent = idx + 1;
+        }
+        braceletSlots.appendChild(slot);
+      });
+    }
+
+    braceletSlots.addEventListener("dragover", (e) => e.preventDefault());
+    braceletSlots.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const id = Number(e.dataTransfer.getData("text/plain"));
+      if (id) {
+        braceletIds.add(id);
+        render();
+      }
+    });
+
+    function openModal(charm) {
+      activeCharm = charm;
+      modalImg.src = charm.img;
+      modalImg.alt = charm.title;
+      modalTitle.textContent = charm.title;
+      modalMsg.textContent = charm.msg;
+      toggleBraceletBtn.textContent = braceletIds.has(charm.id)
+        ? "Quitar de pulsera"
+        : "Añadir a pulsera";
+      modalBackdrop.classList.add("show");
+    }
+
+    toggleBraceletBtn.addEventListener("click", () => {
+      if (!activeCharm) return;
+      if (braceletIds.has(activeCharm.id)) {
+        braceletIds.delete(activeCharm.id);
+      } else {
+        braceletIds.add(activeCharm.id);
+      }
+      render();
+      modalBackdrop.classList.remove("show");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modalBackdrop.classList.remove("show");
+    });
+
+    render();
+  </script>
+</body>
+</html>
