@@ -6,20 +6,28 @@
   <title>feliz navidad, mi osito juhoonie ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: "PecitaLocal";
+      src: url("fonts/Pecita.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --cream: #fdf6ee;
-      --cream-2: #f6eadc;
-      --cookie: #b58368;
-      --cookie-dark: #7c523e;
-      --ink: #5a3f37;
-      --ink-soft: #8a695f;
-      --pink: #f8dce4;
-      --pink-deep: #e6b4c4;
+      --cream: #fcf5f2;
+      --cream-2: #f7eae6;
+      --blush: #f4d6de;
+      --blush-deep: #e6b8c4;
+      --cocoa: #7e4b45;
+      --cocoa-dark: #5a332f;
+      --ink: #643e3a;
+      --ink-soft: #966d68;
       --card: #fffdfb;
-      --border: #ecd7cf;
-      --shadow: 0 14px 34px rgba(124, 82, 62, 0.12);
+      --border: #edd7d7;
+      --shadow: 0 14px 34px rgba(126, 75, 69, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -27,11 +35,12 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Quicksand", ui-rounded, system-ui, sans-serif;
+      font-family: "PecitaLocal", "Caveat", cursive;
       color: var(--ink);
+      text-transform: lowercase;
       background:
-        radial-gradient(circle at 12% 10%, rgba(248, 220, 228, 0.7), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(230, 180, 196, 0.35), transparent 45%),
+        radial-gradient(circle at 12% 10%, rgba(244, 214, 222, 0.72), transparent 44%),
+        radial-gradient(circle at 88% 16%, rgba(230, 184, 196, 0.35), transparent 46%),
         linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
       padding: 36px 18px 64px;
       display: flex;
@@ -60,7 +69,7 @@
       content: "";
       position: absolute;
       inset: 10px;
-      border: 1.5px dashed rgba(181, 131, 104, 0.42);
+      border: 1.5px dashed rgba(126, 75, 69, 0.32);
       border-radius: 22px;
       pointer-events: none;
     }
@@ -80,14 +89,12 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--pink);
-      color: var(--cookie-dark);
-      border: 1px solid var(--pink-deep);
+      background: var(--blush);
+      color: var(--cocoa-dark);
+      border: 1px solid var(--blush-deep);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: lowercase;
+      font-size: 16px;
     }
 
     .progress-box {
@@ -98,43 +105,39 @@
       border: 1px solid var(--border);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--cookie-dark);
-      text-transform: lowercase;
+      font-size: 16px;
+      color: var(--cocoa-dark);
     }
 
     .progress-bar {
       width: 84px;
       height: 7px;
       border-radius: 999px;
-      background: #efe0d8;
+      background: #efe0dc;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--pink-deep), var(--cookie));
+      background: linear-gradient(90deg, var(--blush-deep), var(--cocoa));
       transition: width 0.35s ease;
     }
 
     h1 {
       margin: 0 0 12px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(30px, 5vw, 44px);
+      font-family: "PecitaLocal", "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(32px, 5vw, 46px);
       font-weight: 600;
       line-height: 1.12;
-      color: var(--cookie-dark);
-      text-transform: lowercase;
+      color: var(--cocoa-dark);
     }
 
     .hero-text {
       margin: 0;
-      font-size: clamp(15px, 2.2vw, 17px);
-      line-height: 1.75;
+      font-size: clamp(19px, 2.5vw, 22px);
+      line-height: 1.65;
       color: var(--ink);
-      text-transform: lowercase;
       max-width: 66ch;
     }
 
@@ -145,17 +148,16 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: "PecitaLocal", "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: 22px;
-      color: var(--cookie-dark);
-      text-transform: lowercase;
+      font-size: 25px;
+      color: var(--cocoa);
     }
 
     .tiny-kaomoji {
-      font-family: "Quicksand", sans-serif;
+      font-family: "PecitaLocal", "Caveat", cursive;
       font-style: normal;
-      font-size: 13px;
+      font-size: 17px;
       color: var(--ink-soft);
     }
 
@@ -171,16 +173,14 @@
 
     .grid-header h2 {
       margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--cookie-dark);
-      text-transform: lowercase;
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--cocoa-dark);
     }
 
     .grid-header span {
-      font-size: 13px;
+      font-size: 17px;
       color: var(--ink-soft);
-      text-transform: lowercase;
     }
 
     .grid {
@@ -196,22 +196,23 @@
       padding: 10px 10px 14px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(124, 82, 62, 0.08);
+      font-family: inherit;
+      box-shadow: 0 8px 20px rgba(126, 75, 69, 0.08);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       position: relative;
     }
 
     .memory-card:hover {
       transform: translateY(-4px);
-      border-color: var(--pink-deep);
-      box-shadow: 0 14px 26px rgba(124, 82, 62, 0.14);
+      border-color: var(--blush-deep);
+      box-shadow: 0 14px 26px rgba(126, 75, 69, 0.14);
     }
 
     .photo-frame {
       aspect-ratio: 1 / 1;
       border-radius: 16px;
       overflow: hidden;
-      background: var(--pink);
+      background: var(--blush);
       position: relative;
     }
 
@@ -226,41 +227,36 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(255, 253, 251, 0.92);
-      color: var(--cookie-dark);
+      background: rgba(255, 253, 251, 0.94);
+      color: var(--cocoa-dark);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: lowercase;
+      padding: 2px 9px;
+      font-size: 13px;
     }
 
     .badge.opened {
-      background: var(--pink);
-      border-color: var(--pink-deep);
+      background: var(--blush);
+      border-color: var(--blush-deep);
     }
 
     .memory-title {
       margin: 10px 0 2px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--cookie-dark);
-      text-transform: lowercase;
+      font-size: 18px;
+      color: var(--cocoa-dark);
     }
 
     .memory-sub {
       margin: 0;
-      font-size: 12px;
+      font-size: 14px;
       color: var(--ink-soft);
-      text-transform: lowercase;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(74, 49, 41, 0.44);
+      background: rgba(90, 51, 47, 0.44);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
@@ -272,14 +268,14 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      width: min(760px, 100%);
+      width: min(780px, 100%);
       max-height: 92vh;
       overflow-y: auto;
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: 28px;
       padding: clamp(20px, 3.5vw, 32px);
-      box-shadow: 0 24px 60px rgba(62, 38, 30, 0.25);
+      box-shadow: 0 24px 60px rgba(90, 51, 47, 0.25);
       position: relative;
       animation: popIn 0.24s ease;
     }
@@ -298,14 +294,14 @@
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--cream);
-      color: var(--cookie-dark);
+      color: var(--cocoa-dark);
       font-size: 18px;
       cursor: pointer;
     }
 
     .modal-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.3fr 0.9fr;
       gap: 22px;
       align-items: start;
       margin-top: 6px;
@@ -340,31 +336,28 @@
 
     .letter-top h3 {
       margin: 0 0 4px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 25px;
-      color: var(--cookie-dark);
-      text-transform: lowercase;
+      font-family: "PecitaLocal", "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      color: var(--cocoa-dark);
     }
 
     .letter-top span {
-      font-size: 12px;
+      font-size: 15px;
       color: var(--ink-soft);
-      text-transform: lowercase;
     }
 
     .letter-body {
       margin: 0;
-      font-size: 14.5px;
-      line-height: 1.72;
+      font-size: 18.5px;
+      line-height: 1.62;
       color: var(--ink);
-      text-transform: lowercase;
       white-space: pre-line;
     }
 
     /* Caja sorpresa al costado */
     .gift-stage {
       background: #fff6f8;
-      border: 1.5px dashed var(--pink-deep);
+      border: 1.5px dashed var(--blush-deep);
       border-radius: 22px;
       padding: 18px;
       text-align: center;
@@ -375,10 +368,8 @@
     }
 
     .gift-stage-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--cookie-dark);
-      text-transform: lowercase;
+      font-size: 16px;
+      color: var(--cocoa-dark);
     }
 
     .gift-box-btn {
@@ -427,22 +418,19 @@
 
     .gift-caption {
       margin: 0;
-      font-size: 13px;
+      font-size: 16px;
       color: var(--ink-soft);
-      text-transform: lowercase;
     }
 
-    .re wrap-btn,
     .rewrap-btn {
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--cookie-dark);
+      color: var(--cocoa-dark);
       border-radius: 999px;
       padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 15px;
       cursor: pointer;
-      text-transform: lowercase;
       display: none;
     }
 
@@ -453,7 +441,7 @@
     }
 
     .rewrap-btn:hover {
-      background: var(--pink);
+      background: var(--blush);
     }
   </style>
 </head>
@@ -461,7 +449,7 @@
   <main class="wrap">
     <section class="hero-letter">
       <div class="topbar">
-        <div class="kaomoji-pill">(｡♥‿♥｡) ･ﾟ✧ rincón navideño</div>
+        <div class="kaomoji-pill">˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor</div>
         <div class="progress-box">
           <span id="progressText">0/10 regalos abiertos</span>
           <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -474,14 +462,14 @@
       </p>
       <div class="hero-sign">
         <span>te ama, keonho. ♡</span>
-        <span class="tiny-kaomoji">૮ ˙Ⱉ˙ ა ✿ (´｡• ω •｡`) ♡</span>
+        <span class="tiny-kaomoji">˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor</span>
       </div>
     </section>
 
     <section>
       <div class="grid-header">
-        <h2>nuestros 10 recuerdos (っ˘ω˘ς )</h2>
-        <span>toca una foto para leer su carta y abrir su cajita</span>
+        <h2>nuestras 10 memorias</h2>
+        <span>revela cada cartita presionando en nuestras memorias</span>
       </div>
       <div class="grid" id="grid"></div>
     </section>
@@ -503,12 +491,12 @@
         </article>
 
         <aside class="gift-stage" id="giftStage">
-          <div class="gift-stage-label" id="giftLabel">toca la cajita para abrirla (つ✧ω✧)つ</div>
+          <div class="gift-stage-label" id="giftLabel">toca la cajita para abrirla</div>
           <button type="button" class="gift-box-btn" id="giftBoxBtn" aria-label="abrir regalo sorpresa">
             <img class="box-closed" src="images/gift-box.png" alt="caja de regalo cerrada" />
             <img class="prize-img" id="mPrize" src="" alt="regalo sorpresa" />
           </button>
-          <p class="gift-caption" id="giftCaption">te espera un detallito adentro ♡</p>
+          <p class="gift-caption" id="giftCaption">˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor</p>
           <button type="button" class="rewrap-btn" id="rewrapBtn">↺ volver a envolver</button>
         </aside>
       </div>
@@ -516,20 +504,89 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "jjubear_ie_opened_gifts_v1";
+    const STORAGE_KEY = "jjubear_ie_opened_gifts_v2";
 
-    // Pega aquí la carta/mensaje de cada foto (campo `letter`)
     const MEMORIES = [
-      { id: 1, title: "recuerdo 01", kaomoji: "૮ • ﻌ - ა ♡", photo: "images/charm-01.jpg", prize: "images/regalo01.png", letter: "escribe aquí la carta de la foto 01 ♡" },
-      { id: 2, title: "recuerdo 02", kaomoji: "(„• ֊ •„) ✿", photo: "images/charm-02.jpg", prize: "images/regalo02.png", letter: "escribe aquí la carta de la foto 02 ♡" },
-      { id: 3, title: "recuerdo 03", kaomoji: "(*˘︶˘*).｡.:*♡", photo: "images/charm-03.jpg", prize: "images/regalo03.png", letter: "escribe aquí la carta de la foto 03 ♡" },
-      { id: 4, title: "recuerdo 04", kaomoji: "૮₍˶ •. • ⑅₎ა", photo: "images/charm-04.jpg", prize: "images/regalo04.png", letter: "escribe aquí la carta de la foto 04 ♡" },
-      { id: 5, title: "recuerdo 05", kaomoji: "(｡･ω･｡)ﾉ♡", photo: "images/charm-05.jpg", prize: "images/regalo05.png", letter: "escribe aquí la carta de la foto 05 ♡" },
-      { id: 6, title: "recuerdo 06", kaomoji: "ฅ^•ﻌ•^ฅ ✧", photo: "images/charm-06.jpg", prize: "images/regalo06.png", letter: "escribe aquí la carta de la foto 06 ♡" },
-      { id: 7, title: "recuerdo 07", kaomoji: "(っ˘з(˘⌣˘ ) ♡", photo: "images/charm-07.jpg", prize: "images/regalo07.png", letter: "escribe aquí la carta de la foto 07 ♡" },
-      { id: 8, title: "recuerdo 08", kaomoji: "૮ ˘ﻌ˘ ა ✿", photo: "images/charm-08.jpg", prize: "images/regalo08.png", letter: "escribe aquí la carta de la foto 08 ♡" },
-      { id: 9, title: "recuerdo 09", kaomoji: "( ´ ꒳ ` )ﾉ♥", photo: "images/charm-09.jpg", prize: "images/regalo09.png", letter: "escribe aquí la carta de la foto 09 ♡" },
-      { id: 10, title: "recuerdo 10", kaomoji: "૮₍ ˃ ⤙ ˂ ₎ა ♡", photo: "images/charm-10.jpg", prize: "images/regalo10.png", letter: "escribe aquí la carta de la foto 10 ♡" }
+      {
+        id: 1,
+        title: "memoria uno",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-01.jpg",
+        prize: "images/regalo01.png",
+        letter: "mi querido juhoon, creo que de las memorias más bonitas que tengo a tu lado, es simplemente el montón de tiempo que hemos compartido. el kdrama que terminamos, que de buenas a primeras no me convenció porque era de romance y yo prefiero ver terror, como te habrás dado cuenta, pero me fui enamorando de la historia tanto que esperaba ansiosamente que pasara otro día para poder estar pegadito a la pantalla, preguntarte lo que no sabía y, además, disfrutar de tus ocurrencias. me divierto mucho cuando pasamos tiempo juntitos, cuando compartimos memorias, cuando matcheamos y cuando parece que tenemos todo lo que queremos en nuestras manitas, a unas pocas instancias de tomarlo entre los dedos y sentirnos llenitos de amor, ¿sabes? gracias por hacer de este año algo tan bonito y precioso con tu existencia. ¡espero que te guste mi regalito!"
+      },
+      {
+        id: 2,
+        title: "memoria 2",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-02.jpg",
+        prize: "images/regalo02.png",
+        letter: "las noches que pasamos compartiendo la cama, las noches en donde me acurruqué contigo y podía dormir abrazadito a ti, sintiendo que nada malo sucedería al día siguiente. en realidad, me siento muy contento de que la intimidad fuera tanta como para poder compartir nuestros días de aquella forma. estoy seguro de que al igual que antes, disfruto tanto el momento de ir a la cama porque sé que estaremos abrazados, que tus dedos encontrarán mi piel y los míos la tuya. estoy seguro de que nos aferraremos al otro y vamos a susurrarnos cursilerías antes de quedarnos profundamente dormidos. eso es precioso, sabes, ese es mi regalo, poder descansar en tus brazos tras una ardua jornada."
+      },
+      {
+        id: 3,
+        title: "memoria 3",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-03.jpg",
+        prize: "images/regalo03.png",
+        letter: "navidad... ayer mismo hablábamos de navidad y de cómo nos alegra haber podido pasar esta festividad con el otro, hacernos sentir calentitos, disfrutar del calendario de adviento, disfrutar de las películas, disfrutar de las luces y de hacernos pequeñitos en algo que se presta para que lo disfrutemos en familia. tú eres mi familia, juhoon. juro que no quiero a nadie más sosteniendo mi manito, agarrándome de los deditos y haciéndome sentir así de feliz, ¿sabes? por muchas navidades más juntitos, mi amor."
+      },
+      {
+        id: 4,
+        title: "memoria 4",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-04.jpg",
+        prize: "images/regalo04.png",
+        letter: "no tiene nada que ver con la imagen, okeim. pero cuando nos encontramos en el festival de navidad y, luego, que no pude ir, pero fuiste a conseguir un certificado para nosotros. si soy honesto, realmente honesto, creo que aquello fue y es lo mejor de mi vida en serio. quiero ir a otro festival contigo, quiero que nos encontremos juntitos celebrando el amor. quiero que navidad llegue de nuevo, y que me arrastres por todos lados para que creemos memorias. también te arrastraré yo, sabes, no dejaré solo en tus manitos la idea de crear memorias. yo también quiero ser quien te llene de momentos preciosos, mi juhoonie memé."
+      },
+      {
+        id: 5,
+        title: "memoria 5",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-05.jpg",
+        prize: "images/regalo05.png",
+        letter: "cuando bailamos, cuando de un abrazo resulta que nos mecemos como si estuviéramos predispuestos desde siempre a encontrarnos así, mientras tu manito sostiene la mía y damos vueltas. creo que nunca podré olvidarme de aquel primer post, siempre, a menudo, casi todo el tiempo, lo recuerdo y me invade la misma emoción y el mismo sentimiento de familiaridad hermoso. quiero ser la única pareja con quien bailes por siempre, ¿sí? por favor, realmente desearía que nuestros bailen nos acompañen hasta que dejemos de existir, y que cuando tengamos familia, sea un baile de todos. lo imagino y siento que quiero llorar de emoción y felicidad."
+      },
+      {
+        id: 6,
+        title: "memoria 6",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-06.jpg",
+        prize: "images/regalo06.png",
+        letter: "creo que te he dicho esto, ¿no? pero amo cuando nos miramos, amo encontrarme con tus ojos antes de besarnos, cuando tus pupilas se dilatan frente a las mías y entonces el brillo que parece suscitar tus cuentas me encandila. creo que tienes los ojitos más hermosos del mundo, creo que también es el momento ideal en el que, por algún motivo, el tiempo se ralentiza y me permite imaginar cómo se sentirá mantener sobre mí tus ojitos todo el tiempo. creo que con eso, simplemente con saber que me reconoces, podría morir feliz."
+      },
+      {
+        id: 7,
+        title: "memoria 7",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-07.jpg",
+        prize: "images/regalo07.png",
+        letter: "nuestros choques de cabecita auspiciados por ti, porque así se dan amor los gatitos y nosotros somos uno. creo que hace muchísimo tiempo no lograba adaptar una rutina a algo que fuera meramente propio, algo que nunca hubiera hecho con nadie, y es precisamente el choque de cabecita que tenemos. amo cuando tu frente se pega a la mía bajo un muy suavecito golpe, es como si no pudiera aguantarme las risas. ¿crees que nuestros hijos aprendan de aquella tradición? más les vale, ¿cierto? no podemos dejar que algo tan bonito muera cuando muramos nosotros. debemos escribir un ensayo para que las demás parejas sepan que el choque de cabecitas estrecha la unión."
+      },
+      {
+        id: 8,
+        title: "memoria 8",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-08.jpg",
+        prize: "images/regalo08.png",
+        letter: "me da un poco de vergüenza, pero....... aquella noche donde besaste mi pancita vive de gratis en mi mente 24/7. creo que ese día sentí que el universo entero se ajustaba entre mis costillas, haciéndome sentir que de verdad no había probado nada más bueno en mi vida que eso. tus besos, el calor de tu boca, el de tus dedos, la familiaridad con la cual recorrías mi piel, como si estuviera puesto a ser de ese modo. y cuando hicimos el amor por primera vez entendí que aquello fue solo un presagio, porque no había forma de que sintiera detrás de los párpados explosiones de fuegos artificiales solo por ti. tu voz me envuelve, me vuelve loco, me aturde y me subyuga. tus manos me recuerdan a quién pertenezco y tu forma de amarme de ese modo, solo me hace sentir que no había motivos para sentirme avergonzado, porque quiero entregarte a ti todo lo que tengo, incluso mi timidez, mi placer rudimentario y rústico, y la desfachatez misma de mi alma."
+      },
+      {
+        id: 9,
+        title: "memoria 9",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-09.jpg",
+        prize: "images/regalo09.png",
+        letter: "mmmmm, la primera vez que hablamos de los peruanos y descubrimos que ambos los odiamos.... mentira. pero sí cuando hablamos de todo y encontramos muchas similitudes en nuestros pensamientos, porque a pesar de que sé que somos diferentes, el que podamos concordar en algo, me hace extremadamente feliz. saber que somos compatibles además de amarnos, me hace sentir muy bien. quiero descoser más de tu alma, quiero saber más-mucho-más, quiero saber exactamente qué te gusta, cómo actúas cuando algo no, quiero saber tanto de ti que me siento obsesionado si soy honesto."
+      },
+      {
+        id: 10,
+        title: "recuerdo 10",
+        kaomoji: "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor",
+        photo: "images/charm-10.jpg",
+        prize: "images/regalo10.png",
+        letter: "nuestro primer beso. nunca lo olvidaré. jamás podré olvidar cómo se sintió tener tu boca sobre mí la primera vez que nos besamos. y me sorprende que cada vez que lo hacemos, aunque estoy acostumbrado, no puedo evitar sentir que es como la primera vez. la emoción nunca, jamás, en serio nunca se me quita. ojalá pudiera vivir pegadito a ella dándote besitos de pececito, ojalá pudiera mordisquearte hasta que sangres sobre mi lengua, ojalá pudiera enredar ambas hasta que la saliva nos escurra por las comisuras. te amo tanto, kim juhoon. de verdad te amo con todo mi ser. feliz navidad, mi amor."
+      }
     ];
 
     function loadOpened() {
@@ -598,11 +655,11 @@
       giftBoxBtn.classList.remove("opening");
       giftStage.classList.toggle("revealed", isOpened);
       giftLabel.textContent = isOpened
-        ? "¡sorpresa descubierta! (ﾉ´ヮ`)ﾉ*:･ﾟ✧"
-        : "toca la cajita para abrirla (つ✧ω✧)つ";
+        ? "sorpresa descubierta"
+        : "toca la cajita para abrirla";
       giftCaption.textContent = isOpened
         ? "guardado en tu rincón navideño ♡"
-        : "te espera un detallito adentro ♡";
+        : "˚.⋆꒰১ ໒꒱⋆.˚ nubecita de amor";
     }
 
     function openModal(memory) {
