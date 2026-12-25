@@ -3,343 +3,472 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pulsera de Navidad ♡</title>
+  <title>Caja de Navidad ♡</title>
   <style>
     :root {
-      --bg: #fdf6f2;
-      --card: #fffaf7;
-      --ink: #4a3531;
-      --rose-light: #f6d8ce;
-      --rose-gold-1: #f5d0c5;
-      --rose-gold-2: #d89b88;
-      --rose-gold-3: #b77463;
+      --bg: #f7efe8;
+      --box-bg: #fff5f2;
+      --lid-bg: #f5d5dc;
+      --ink: #4a3330;
+      --rg-light: #f9dcd2;
+      --rg-mid: #dfa290;
+      --rg-dark: #b66f5d;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
       min-height: 100vh;
+      font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #fcf7f3, var(--bg));
+      color: var(--ink);
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      padding: 24px 16px 48px;
+      padding: 20px 14px 48px;
+      gap: 24px;
+      overflow-x: hidden;
     }
 
-    .app {
-      width: 100%;
-      max-width: 680px;
-    }
-
-    .box-cover {
-      background: linear-gradient(145deg, #f8ded6, #ebd0c7);
-      border: 2px solid var(--rose-gold-2);
-      border-radius: 24px;
-      padding: 36px 24px;
-      text-align: center;
+    /* ESCENA 1: CAJA CERRADA CON TAPA */
+    .envelope-wrap {
+      width: min(520px, 95vw);
+      perspective: 1200px;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(183, 116, 99, 0.18);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .box-cover button {
-      margin-top: 14px;
-      background: var(--rose-gold-3);
+    .envelope-wrap.hidden {
+      opacity: 0;
+      transform: translateY(-24px) scale(0.96);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope-lid {
+      background: linear-gradient(145deg, #f9dfe5, var(--lid-bg));
+      border: 2px solid var(--rg-mid);
+      border-radius: 18px;
+      padding: 28px 24px;
+      position: relative;
+      box-shadow: 0 18px 36px rgba(182, 111, 93, 0.2);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrap.opening .envelope-lid {
+      transform: rotateX(115deg) translateY(-18px);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 58px;
+      height: 44px;
+      border: 2px dashed var(--rg-dark);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--rg-dark);
+      background: rgba(255, 255, 255, 0.65);
+      transform: rotate(4deg);
+    }
+
+    .note-tag {
+      width: 120px;
+      background: #fffdfa;
+      border: 1px solid #ead8d2;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.3;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      transform: rotate(-4deg);
+      margin-bottom: 12px;
+    }
+
+    .open-cta {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--rg-dark);
+    }
+
+    .open-cta button {
+      margin-top: 8px;
+      background: var(--rg-dark);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 10px 22px;
-      font-size: 15px;
+      padding: 10px 24px;
+      font-size: 14px;
       cursor: pointer;
     }
 
-    .gift-stage {
+    /* ESCENA 2: INTERIOR DE LA CAJA (CARTA + 10 DIJES) */
+    .jewelry-box {
+      width: min(760px, 96vw);
+      background: var(--box-bg);
+      border: 4px solid var(--rg-mid);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: inset 0 0 0 4px #fff, 0 18px 40px rgba(130, 82, 70, 0.16);
       display: none;
-      flex-direction: column;
-      gap: 24px;
+      grid-template-columns: 0.95fr 1.35fr;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
-    .gift-stage.open { display: flex; }
+    .jewelry-box.show {
+      display: grid;
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    .letter {
-      background: var(--card);
-      border: 1px solid var(--rose-light);
-      border-radius: 20px;
-      padding: 20px 22px;
+    @media (max-width: 680px) {
+      .jewelry-box { grid-template-columns: 1fr; }
+    }
+
+    .letter-panel {
+      background: #fffdfb;
+      border: 1px solid #efd8d1;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 13.5px;
       line-height: 1.55;
-      box-shadow: 0 6px 18px rgba(74, 53, 49, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .section-title {
-      font-size: 14px;
-      text-transform: lowercase;
-      letter-spacing: 0.04em;
-      margin: 0 0 12px;
-      color: var(--rose-gold-3);
-      text-align: center;
-    }
-
-    /* 10 dijes redondos oro rosa */
-    .charms-grid {
+    .charms-panel {
+      background: #f6e6e1;
+      border-radius: 14px;
+      padding: 14px;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      gap: 10px;
+      align-items: center;
       justify-items: center;
     }
 
-    @media (max-width: 520px) {
-      .charms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 480px) {
+      .charms-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .charm {
-      width: 92px;
-      height: 92px;
+    /* Dije redondo oro rosa */
+    .charm-orb {
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      padding: 6px;
-      background: linear-gradient(135deg, var(--rose-gold-1), var(--rose-gold-2) 50%, var(--rose-gold-3));
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.7), 0 6px 14px rgba(183, 116, 99, 0.25);
+      padding: 5px;
+      background: conic-gradient(
+        from 30deg,
+        var(--rg-light),
+        var(--rg-mid),
+        #fff4ef,
+        var(--rg-dark),
+        var(--rg-light)
+      );
+      box-shadow: 0 6px 14px rgba(150, 92, 78, 0.25), inset 0 1px 2px rgba(255,255,255,0.8);
       cursor: grab;
-      position: relative;
-      transition: transform 0.18s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.25s ease;
     }
 
-    .charm:active { transform: scale(0.95); }
-    .charm.on-bracelet { opacity: 0.45; }
+    .charm-orb:hover { transform: translateY(-3px) scale(1.04); }
+    .charm-orb.placed { opacity: 0.38; }
 
-    .charm img {
+    .charm-orb img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      background: #fff;
       pointer-events: none;
     }
 
-    /* Pulsera receptora */
-    .bracelet-area {
-      background: var(--card);
-      border: 1.5px dashed var(--rose-gold-2);
-      border-radius: 24px;
-      padding: 20px;
-    }
-
-    .bracelet-slots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      min-height: 84px;
+    /* PULSERA CURVA 3D */
+    .bracelet-stage {
+      width: min(760px, 96vw);
+      display: none;
+      flex-direction: column;
       align-items: center;
+      gap: 10px;
     }
 
-    .slot {
+    .bracelet-stage.show { display: flex; }
+
+    .bracelet-curve {
+      width: 100%;
+      perspective: 900px;
+      padding: 14px 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(223,162,144,0.22));
+      box-shadow: 0 18px 28px rgba(120, 74, 62, 0.14);
+    }
+
+    .bracelet-track {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bracelet-track.spin {
+      transform: rotateY(360deg);
+    }
+
+    .link-bead {
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      border: 2px solid var(--rose-gold-2);
-      background: radial-gradient(circle at 30% 30%, #fff, var(--rose-light));
+      padding: 4px;
+      background: linear-gradient(135deg, #fff3ee, var(--rg-mid), var(--rg-dark));
+      box-shadow: 0 6px 12px rgba(130, 78, 66, 0.25);
       display: grid;
       place-items: center;
-      font-size: 12px;
-      color: var(--rose-gold-3);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .link-bead:hover { transform: scale(1.08); }
+
+    .link-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fdf6f3;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--rg-dark);
       overflow: hidden;
     }
 
-    .slot img {
+    .link-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
     }
 
-    /* Modal de mensaje */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(45, 28, 25, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.show { display: flex; }
-
-    .modal {
-      background: var(--card);
-      border: 2px solid var(--rose-gold-2);
-      border-radius: 24px;
-      max-width: 380px;
-      width: 100%;
-      padding: 24px;
+    .hint {
+      font-size: 13.5px;
+      color: #7c5850;
       text-align: center;
     }
 
-    .modal img {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 5px solid var(--rose-gold-2);
-      margin-bottom: 12px;
+    /* MODAL */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 24, 21, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
     }
 
-    .modal-actions {
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: #fffaf7;
+      border: 2px solid var(--rg-mid);
+      border-radius: 22px;
+      max-width: 370px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .modal-card img {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--rg-mid);
+      margin-bottom: 10px;
+    }
+
+    .modal-btns {
       display: flex;
       gap: 10px;
       justify-content: center;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    .modal button {
+    .modal-btns button {
       border: none;
       border-radius: 999px;
       padding: 9px 16px;
       cursor: pointer;
-      font-size: 14px;
     }
 
-    .btn-primary { background: var(--rose-gold-3); color: #fff; }
-    .btn-secondary { background: var(--rose-light); color: var(--ink); }
+    .m-primary { background: var(--rg-dark); color: #fff; }
+    .m-secondary { background: var(--rg-light); color: var(--ink); }
   </style>
 </head>
 <body>
-  <main class="app">
-    <section class="box-cover" id="boxCover">
-      <div style="font-size: 36px;">🎀</div>
-      <h1 style="margin: 8px 0 4px; font-size: 22px;">Feliz Navidad ♡</h1>
-      <p style="margin: 0; opacity: 0.85;">Te llegó un regalo. ¿Quieres abrirlo?</p>
-      <button type="button" id="openBtn">Abrir caja</button>
-    </section>
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope-lid">
+      <div class="stamp">NAV ♡</div>
+      <div class="note-tag">recuerdos de navidad</div>
+      <h1 style="margin: 0; font-size: 22px;">Te llegó un regalo ♡</h1>
+      <p style="margin: 6px 0 0; opacity: 0.85;">¿Quieres abrirlo?</p>
+      <div class="open-cta">
+        <button type="button" id="openBoxBtn">Abrir caja</button>
+      </div>
+    </div>
+  </div>
 
-    <section class="gift-stage" id="giftStage">
-      <article class="letter">
-        <strong>Para ti,</strong>
-        <p style="margin: 8px 0 0;">
-          Toca cualquiera de los 10 dijes para leer su mensaje y súmalos a tu pulsera.
-        </p>
-      </article>
-
+  <section class="jewelry-box" id="jewelryBox">
+    <article class="letter-panel">
       <div>
-        <p class="section-title">10 dijes oro rosa</p>
-        <div class="charms-grid" id="charmsGrid"></div>
+        <strong>Para mi Juhoonie,</strong>
+        <p style="margin: 8px 0 0;">
+          Navidad llega a casita y quiero que en tus manos se deje este presente. Toca cualquier dije para leer su mensaje y súmalo a tu pulsera.
+        </p>
       </div>
+      <div style="text-align: right; font-style: italic; margin-top: 12px;">Te quiero ♡</div>
+    </article>
 
-      <div class="bracelet-area">
-        <p class="section-title">tu pulsera ♡ (toca un dije para ver su mensaje)</p>
-        <div class="bracelet-slots" id="braceletSlots"></div>
-      </div>
-    </section>
-  </main>
+    <div class="charms-panel" id="charmsPanel"></div>
+  </section>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <img id="modalImg" src="" alt="" />
-      <h2 id="modalTitle" style="margin: 0 0 8px; font-size: 18px;"></h2>
-      <p id="modalMsg" style="margin: 0; line-height: 1.5;"></p>
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="toggleBraceletBtn">Añadir a pulsera</button>
-        <button type="button" class="btn-secondary" id="closeModalBtn">Cerrar</button>
+  <section class="bracelet-stage" id="braceletStage">
+    <div class="bracelet-curve" id="braceletDropZone">
+      <div class="bracelet-track" id="braceletTrack"></div>
+    </div>
+    <div class="hint">arrastra un dije a la pulsera o tócalo para leer su mensaje ♡</div>
+  </section>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <img id="mImg" src="" alt="" />
+      <h2 id="mTitle" style="margin: 0 0 6px; font-size: 18px;"></h2>
+      <p id="mMsg" style="margin: 0; line-height: 1.5;"></p>
+      <div class="modal-btns">
+        <button type="button" class="m-primary" id="mToggleBtn">Poner en pulsera</button>
+        <button type="button" class="m-secondary" id="mCloseBtn">Cerrar</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Personaliza aquí tus 10 dijes, imágenes y mensajes:
     const CHARMS = [
-      { id: 1, title: "Dije 1", img: "images/charm-01.jpg", msg: "Tu mensaje navideño 1 aquí." },
-      { id: 2, title: "Dije 2", img: "images/charm-02.jpg", msg: "Tu mensaje navideño 2 aquí." },
-      { id: 3, title: "Dije 3", img: "images/charm-03.jpg", msg: "Tu mensaje navideño 3 aquí." },
-      { id: 4, title: "Dije 4", img: "images/charm-04.jpg", msg: "Tu mensaje navideño 4 aquí." },
-      { id: 5, title: "Dije 5", img: "images/charm-05.jpg", msg: "Tu mensaje navideño 5 aquí." },
-      { id: 6, title: "Dije 6", img: "images/charm-06.jpg", msg: "Tu mensaje navideño 6 aquí." },
-      { id: 7, title: "Dije 7", img: "images/charm-07.jpg", msg: "Tu mensaje navideño 7 aquí." },
-      { id: 8, title: "Dije 8", img: "images/charm-08.jpg", msg: "Tu mensaje navideño 8 aquí." },
-      { id: 9, title: "Dije 9", img: "images/charm-09.jpg", msg: "Tu mensaje navideño 9 aquí." },
-      { id: 10, title: "Dije 10", img: "images/charm-10.jpg", msg: "Tu mensaje navideño 10 aquí." }
+      { id: 1, title: "Dije 1", img: "images/charm-01.jpg", msg: "Mensaje 1" },
+      { id: 2, title: "Dije 2", img: "images/charm-02.jpg", msg: "Mensaje 2" },
+      { id: 3, title: "Dije 3", img: "images/charm-03.jpg", msg: "Mensaje 3" },
+      { id: 4, title: "Dije 4", img: "images/charm-04.jpg", msg: "Mensaje 4" },
+      { id: 5, title: "Dije 5", img: "images/charm-05.jpg", msg: "Mensaje 5" },
+      { id: 6, title: "Dije 6", img: "images/charm-06.jpg", msg: "Mensaje 6" },
+      { id: 7, title: "Dije 7", img: "images/charm-07.jpg", msg: "Mensaje 7" },
+      { id: 8, title: "Dije 8", img: "images/charm-08.jpg", msg: "Mensaje 8" },
+      { id: 9, title: "Dije 9", img: "images/charm-09.jpg", msg: "Mensaje 9" },
+      { id: 10, title: "Dije 10", img: "images/charm-10.jpg", msg: "Mensaje 10" }
     ];
 
-    const braceletIds = new Set();
-    let activeCharm = null;
+    const placed = new Set();
+    let current = null;
 
-    const charmsGrid = document.getElementById("charmsGrid");
-    const braceletSlots = document.getElementById("braceletSlots");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalImg = document.getElementById("modalImg");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalMsg = document.getElementById("modalMsg");
-    const toggleBraceletBtn = document.getElementById("toggleBraceletBtn");
+    const envelopeWrap = document.getElementById("envelopeWrap");
+    const jewelryBox = document.getElementById("jewelryBox");
+    const braceletStage = document.getElementById("braceletStage");
+    const charmsPanel = document.getElementById("charmsPanel");
+    const braceletTrack = document.getElementById("braceletTrack");
+    const braceletDropZone = document.getElementById("braceletDropZone");
 
-    document.getElementById("openBtn").addEventListener("click", () => {
-      document.getElementById("boxCover").style.display = "none";
-      document.getElementById("giftStage").classList.add("open");
+    document.getElementById("openBoxBtn").addEventListener("click", () => {
+      envelopeWrap.classList.add("opening");
+      setTimeout(() => {
+        envelopeWrap.classList.add("hidden");
+        jewelryBox.classList.add("show");
+        braceletStage.classList.add("show");
+      }, 650);
     });
 
+    function spinBracelet() {
+      braceletTrack.classList.remove("spin");
+      void braceletTrack.offsetWidth;
+      braceletTrack.classList.add("spin");
+    }
+
     function render() {
-      charmsGrid.innerHTML = "";
-      CHARMS.forEach((charm) => {
-        const el = document.createElement("div");
-        el.className = "charm" + (braceletIds.has(charm.id) ? " on-bracelet" : "");
-        el.draggable = true;
-        el.innerHTML = `<img src="${charm.img}" alt="${charm.title}" />`;
-        el.addEventListener("click", () => openModal(charm));
-        el.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(charm.id)));
-        charmsGrid.appendChild(el);
+      charmsPanel.innerHTML = "";
+      CHARMS.forEach((c) => {
+        const orb = document.createElement("div");
+        orb.className = "charm-orb" + (placed.has(c.id) ? " placed" : "");
+        orb.draggable = true;
+        orb.innerHTML = `<img src="${c.img}" alt="${c.title}" />`;
+        orb.addEventListener("click", () => openModal(c));
+        orb.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(c.id)));
+        charmsPanel.appendChild(orb);
       });
 
-      braceletSlots.innerHTML = "";
-      CHARMS.forEach((charm, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "slot";
-        if (braceletIds.has(charm.id)) {
-          slot.innerHTML = `<img src="${charm.img}" alt="${charm.title}" />`;
-          slot.style.cursor = "pointer";
-          slot.addEventListener("click", () => openModal(charm));
+      braceletTrack.innerHTML = "";
+      CHARMS.forEach((c, idx) => {
+        const bead = document.createElement("div");
+        bead.className = "link-bead";
+        const inner = document.createElement("div");
+        inner.className = "link-inner";
+        if (placed.has(c.id)) {
+          inner.innerHTML = `<img src="${c.img}" alt="${c.title}" />`;
+          bead.addEventListener("click", () => openModal(c));
         } else {
-          slot.textContent = idx + 1;
+          inner.textContent = idx + 1;
+          bead.addEventListener("click", () => openModal(c));
         }
-        braceletSlots.appendChild(slot);
+        bead.appendChild(inner);
+        braceletTrack.appendChild(bead);
       });
     }
 
-    braceletSlots.addEventListener("dragover", (e) => e.preventDefault());
-    braceletSlots.addEventListener("drop", (e) => {
+    braceletDropZone.addEventListener("dragover", (e) => e.preventDefault());
+    braceletDropZone.addEventListener("drop", (e) => {
       e.preventDefault();
       const id = Number(e.dataTransfer.getData("text/plain"));
       if (id) {
-        braceletIds.add(id);
+        placed.add(id);
         render();
+        spinBracelet();
       }
     });
 
-    function openModal(charm) {
-      activeCharm = charm;
-      modalImg.src = charm.img;
-      modalImg.alt = charm.title;
-      modalTitle.textContent = charm.title;
-      modalMsg.textContent = charm.msg;
-      toggleBraceletBtn.textContent = braceletIds.has(charm.id)
-        ? "Quitar de pulsera"
-        : "Añadir a pulsera";
-      modalBackdrop.classList.add("show");
+    const modalBg = document.getElementById("modalBg");
+    const mImg = document.getElementById("mImg");
+    const mTitle = document.getElementById("mTitle");
+    const mMsg = document.getElementById("mMsg");
+    const mToggleBtn = document.getElementById("mToggleBtn");
+
+    function openModal(c) {
+      current = c;
+      mImg.src = c.img;
+      mTitle.textContent = c.title;
+      mMsg.textContent = c.msg;
+      mToggleBtn.textContent = placed.has(c.id) ? "Quitar de pulsera" : "Poner en pulsera";
+      modalBg.classList.add("open");
     }
 
-    toggleBraceletBtn.addEventListener("click", () => {
-      if (!activeCharm) return;
-      if (braceletIds.has(activeCharm.id)) {
-        braceletIds.delete(activeCharm.id);
-      } else {
-        braceletIds.add(activeCharm.id);
-      }
+    mToggleBtn.addEventListener("click", () => {
+      if (!current) return;
+      if (placed.has(current.id)) placed.delete(current.id);
+      else placed.add(current.id);
       render();
-      modalBackdrop.classList.remove("show");
+      spinBracelet();
+      modalBg.classList.remove("open");
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      modalBackdrop.classList.remove("show");
-    });
+    document.getElementById("mCloseBtn").addEventListener("click", () => modalBg.classList.remove("open"));
 
     render();
   </script>
